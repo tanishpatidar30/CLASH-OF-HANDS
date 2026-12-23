@@ -1,0 +1,241 @@
+/* ==========================================================================
+   CLASH OF HANDS — Animations, Transitions & Reduced Motion (animations.css)
+   ========================================================================== */
+
+/* Screen Entrance */
+@keyframes screenIn {
+  from {
+    opacity: 0;
+    transform: translateY(14px) scale(0.99);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.screen--active {
+  animation: screenIn 340ms var(--ease-arcade) both;
+}
+
+/* Modal Entrance */
+@keyframes backdropIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes modalPanelIn {
+  from {
+    opacity: 0;
+    transform: translateY(18px) scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.modal.is-open .modal__backdrop {
+  animation: backdropIn 200ms ease-out both;
+}
+
+.modal.is-open .modal__panel {
+  animation: modalPanelIn 280ms var(--ease-arcade) both;
+}
+
+/* Ambient Orbs Drift */
+@keyframes orbFloat {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  50% { transform: translate(26px, -20px) scale(1.06); }
+}
+
+.bg-orb-purple {
+  animation: orbFloat 14s ease-in-out infinite;
+}
+
+.bg-orb-blue {
+  animation: orbFloat 17s ease-in-out infinite reverse;
+}
+
+/* Slow Rotating Rings */
+@keyframes spinSlow {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+.brand-emblem__ring,
+.vs-badge__glow,
+.outcome-emblem__ring {
+  animation: spinSlow 24s linear infinite;
+}
+
+/* Status Pulse */
+@keyframes dotPulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.45; transform: scale(0.8); }
+}
+
+.phase-pill__dot {
+  animation: dotPulse 2s ease-in-out infinite;
+}
+
+@keyframes pauseGlow {
+  0%, 100% { box-shadow: 0 0 24px var(--neon-purple-soft); }
+  50% { box-shadow: 0 0 42px rgba(168, 85, 247, 0.52); }
+}
+
+.pause-pulse {
+  animation: pauseGlow 2.4s ease-in-out infinite;
+}
+
+/* Subtle Button Glow Pulse on Hero CTA */
+@keyframes heroGlow {
+  0%, 100% {
+    box-shadow: 0 8px 28px rgba(59, 130, 246, 0.42), 0 0 24px rgba(168, 85, 247, 0.34);
+  }
+  50% {
+    box-shadow: 0 10px 38px rgba(0, 229, 255, 0.48), 0 0 38px rgba(168, 85, 247, 0.52);
+  }
+}
+
+.btn--hero {
+  animation: heroGlow 3.2s ease-in-out infinite;
+}
+
+/* Floating RPS Hero Tokens */
+@keyframes tokenFloat {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-6px); }
+}
+
+.hero-token--rock { animation: tokenFloat 3.6s ease-in-out infinite; }
+.hero-token--paper { animation: tokenFloat 3.6s ease-in-out 0.4s infinite; }
+.hero-token--scissors { animation: tokenFloat 3.6s ease-in-out 0.8s infinite; }
+
+/* Distinct Character Idle Animations */
+@keyframes noobWobble {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  25% { transform: translateY(-3px) rotate(-1.6deg); }
+  75% { transform: translateY(-2px) rotate(1.6deg); }
+}
+
+@keyframes toxicPulse {
+  0%, 100% { transform: scale(1) translateY(0); }
+  45% { transform: scale(1.03) translateY(-3px); }
+  52% { transform: scale(1.02) translateX(1.5px); }
+  58% { transform: scale(1.03) translateX(-1.5px); }
+}
+
+@keyframes sigmaBreathe {
+  0%, 100% { transform: translateY(0) scale(1); }
+  50% { transform: translateY(-4px) scale(1.02); }
+}
+
+@keyframes playerReady {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-3px); }
+}
+
+.bot-idle-noob {
+  animation: noobWobble 4.2s ease-in-out infinite;
+}
+
+.bot-idle-toxic {
+  animation: toxicPulse 3.8s ease-in-out infinite;
+}
+
+.bot-idle-sigma {
+  animation: sigmaBreathe 5s ease-in-out infinite;
+}
+
+.bot-idle-player {
+  animation: playerReady 4.4s ease-in-out infinite;
+}
+
+/* Move Selection Feedback Pulse */
+@keyframes movePop {
+  0% { transform: scale(0.95); }
+  60% { transform: scale(1.03); }
+  100% { transform: scale(1); }
+}
+
+.move-btn.is-highlighted {
+  animation: movePop 240ms var(--ease-arcade);
+}
+
+/* Countdown Tick Animation */
+@keyframes countdownPop {
+  0% { transform: scale(1.28); opacity: 0.35; }
+  60% { transform: scale(0.96); opacity: 1; }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+.countdown-card__display.is-tick {
+  animation: countdownPop 320ms var(--ease-arcade);
+}
+
+/* Meme Reaction Engine Animations */
+@keyframes reactionPop {
+  0% { transform: scale(0.84); opacity: 0.4; }
+  65% { transform: scale(1.06); opacity: 1; }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+@keyframes reactionShake {
+  0%, 100% { transform: translateX(0); }
+  20% { transform: translateX(-6px) rotate(-1deg); }
+  40% { transform: translateX(6px) rotate(1deg); }
+  60% { transform: translateX(-4px); }
+  80% { transform: translateX(4px); }
+}
+
+@keyframes reactionBounce {
+  0%, 100% { transform: translateY(0); }
+  30% { transform: translateY(-9px); }
+  55% { transform: translateY(2px); }
+  75% { transform: translateY(-4px); }
+}
+
+@keyframes reactionWobble {
+  0%, 100% { transform: rotate(0deg); }
+  25% { transform: rotate(-3deg); }
+  50% { transform: rotate(3deg); }
+  75% { transform: rotate(-1.5deg); }
+}
+
+@keyframes reactionGlitch {
+  0%, 100% { transform: translate(0, 0); filter: none; }
+  20% { transform: translate(-2px, 1px); filter: hue-rotate(30deg); }
+  40% { transform: translate(2px, -1px); filter: saturate(1.6); }
+  60% { transform: translate(-1px, -1px); filter: hue-rotate(-25deg); }
+  80% { transform: translate(1px, 1px); filter: none; }
+}
+
+@keyframes reactionGlow {
+  0% { box-shadow: 0 0 0 rgba(0, 229, 255, 0); }
+  50% { box-shadow: 0 0 34px rgba(0, 229, 255, 0.48), 0 0 54px rgba(168, 85, 247, 0.3); }
+  100% { box-shadow: 0 0 22px rgba(0, 229, 255, 0.22); }
+}
+
+.reaction-pop { animation: reactionPop 360ms var(--ease-arcade) both; }
+.reaction-shake { animation: reactionShake 420ms ease-in-out both; }
+.reaction-bounce { animation: reactionBounce 520ms var(--ease-arcade) both; }
+.reaction-wobble { animation: reactionWobble 480ms ease-in-out both; }
+.reaction-glitch { animation: reactionGlitch 360ms steps(2, end) both; }
+.reaction-glow { animation: reactionGlow 900ms ease-out both; }
+
+/* Respect Reduced Motion Preference */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  #particles-canvas {
+    opacity: 0.3;
+  }
+}

@@ -1,0 +1,42 @@
+# ==========================================================================
+# CLASH OF HANDS — .gitignore
+# Pure HTML5 / CSS3 / Vanilla JS static site for GitHub Pages
+# ==========================================================================
+
+# Local editor & IDE settings
+.vscode/
+.idea/
+*.sublime-project
+*.sublime-workspace
+*.swp
+*.swo
+*~
+
+# Operating system metadata
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+
+# Logs & temporary debug files
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+*.tmp
+*.temp
+*.bak
+
+# Local tooling / optional future packages (unused in v1.0)
+node_modules/
+dist/
+coverage/
+
+# Environment & secret files (defensive)
+.env
+.env.*
+!.env.example

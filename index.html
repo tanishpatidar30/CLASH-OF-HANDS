@@ -1,0 +1,1134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="CLASH OF HANDS — Outsmart. Outplay. Dominate. Futuristic arcade Rock Paper Scissors game with adaptive AI, game modes, meme reactions, Web Audio SFX, leaderboard and achievements.">
+  <title>CLASH OF HANDS — Outsmart. Outplay. Dominate.</title>
+
+  <!-- Modular Stylesheets (Zero external dependencies, runs offline) -->
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/menu.css">
+  <link rel="stylesheet" href="css/game.css">
+  <link rel="stylesheet" href="css/animations.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+  <!-- =========================================================
+       AMBIENT ARCADE BACKGROUND LAYERS
+       ========================================================= -->
+  <div class="bg-layers" aria-hidden="true">
+    <div class="bg-image"></div>
+    <div class="bg-grid"></div>
+    <div class="bg-vignette"></div>
+    <div class="bg-orb bg-orb-purple"></div>
+    <div class="bg-orb bg-orb-blue"></div>
+    <div class="bg-orb bg-orb-cyan"></div>
+    <canvas id="particles-canvas"></canvas>
+    <div class="bg-scanlines"></div>
+  </div>
+
+  <!-- =========================================================
+       APPLICATION SHELL
+       ========================================================= -->
+  <div id="app" class="app-shell">
+
+    <!-- =======================================================
+         SCREEN 1: LANDING / MAIN MENU
+         ======================================================= -->
+    <section id="screen-menu" class="screen screen--active" aria-label="Main Menu">
+      <header class="topbar">
+        <div class="topbar__left">
+          <span class="phase-pill">
+            <span class="phase-pill__dot"></span>
+            RELEASE v1.0 &middot; ARCADE EDITION
+          </span>
+        </div>
+        <div class="topbar__right">
+          <button type="button" class="icon-chip" id="menu-audio-status" data-open-modal="settings" aria-label="Audio Settings">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+              <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+              <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+            </svg>
+            <span class="icon-chip__label" id="menu-audio-label">SFX &amp; BGM</span>
+          </button>
+        </div>
+      </header>
+
+      <main class="menu-hero">
+        <!-- Brand Emblem & Wordmark -->
+        <div class="brand-lockup">
+          <div class="brand-emblem" aria-hidden="true">
+            <div class="brand-emblem__ring"></div>
+            <svg class="brand-emblem__svg" viewBox="0 0 96 96" fill="none">
+              <defs>
+                <linearGradient id="logoGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#00e5ff"/>
+                  <stop offset="50%" stop-color="#3b82f6"/>
+                  <stop offset="100%" stop-color="#a855f7"/>
+                </linearGradient>
+              </defs>
+              <polygon points="48,6 84,27 84,69 48,90 12,69 12,27" stroke="url(#logoGrad)" stroke-width="3" fill="rgba(12, 16, 40, 0.78)"/>
+              <polygon points="48,15 76,31 76,65 48,81 20,65 20,31" stroke="rgba(0, 229, 255, 0.28)" stroke-width="1.2" fill="none"/>
+              <!-- Stylized cyber hand clash icon -->
+              <path d="M35 55V35a4 4 0 0 1 8 0v14" stroke="#00e5ff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M43 44V30a4 4 0 0 1 8 0v16" stroke="#60a5fa" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M51 45V35a4 4 0 0 1 8 0v18c0 9-6.5 16-15 16-6.5 0-12-3.5-14-9l-3.5-8.5a3.8 3.8 0 0 1 7-2.8L35 53" stroke="url(#logoGrad)" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M25 24l6 6M71 24l-6 6" stroke="#a855f7" stroke-width="2.4" stroke-linecap="round" opacity="0.8"/>
+            </svg>
+          </div>
+
+          <p class="brand-kicker">FUTURISTIC ARCADE ARENA</p>
+          <h1 class="brand-title" data-text="CLASH OF HANDS">CLASH OF HANDS</h1>
+          <p class="brand-tagline">
+            <span>Outsmart.</span>
+            <span class="tagline-sep" aria-hidden="true">&bull;</span>
+            <span>Outplay.</span>
+            <span class="tagline-sep" aria-hidden="true">&bull;</span>
+            <span>Dominate.</span>
+          </p>
+        </div>
+
+        <!-- Floating RPS Icon Trio -->
+        <div class="hero-trio" aria-hidden="true">
+          <div class="hero-token hero-token--rock">
+            <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M14 24v-6a3 3 0 0 1 6 0v4m0-4v-3a3 3 0 0 1 6 0v5m0-4a3 3 0 0 1 6 0v5m0-3a3 3 0 0 1 5 2v9c0 6.6-5.2 12-12 12h-2c-6 0-11-4.2-11.8-10L10 26a3 3 0 0 1 5.6-1.5"/>
+            </svg>
+            <span>ROCK</span>
+          </div>
+          <div class="hero-token hero-token--paper">
+            <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M16 25V13a2.6 2.6 0 0 1 5.2 0v9m0-11a2.6 2.6 0 0 1 5.2 0v11m0-9a2.6 2.6 0 0 1 5.2 0v10m0-6a2.6 2.6 0 0 1 5.2 0v11c0 7-4.8 12.5-11.6 12.5-5.6 0-10.3-3.5-11.8-8.7L10 26.5a2.6 2.6 0 0 1 4.9-1.7L16 27"/>
+            </svg>
+            <span>PAPER</span>
+          </div>
+          <div class="hero-token hero-token--scissors">
+            <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M19 25L13 10.5a2.8 2.8 0 0 1 5.2-2L24 23m0 0l5.6-14.5a2.8 2.8 0 0 1 5.2 2L29 25m0-1.5a3 3 0 0 1 6 1.5v7c0 6.5-5 11-11.5 11S13 38.5 13 32v-3.5a3 3 0 0 1 6-1"/>
+            </svg>
+            <span>SCISSORS</span>
+          </div>
+        </div>
+
+        <!-- Primary Navigation Actions -->
+        <nav class="menu-actions" aria-label="Primary Navigation">
+          <button type="button" class="btn btn--primary btn--hero" id="btn-play-now" data-nav="characters">
+            <svg class="btn__icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M8 5.14v13.72c0 .79.87 1.27 1.54.84l10.67-6.86a1 1 0 0 0 0-1.68L9.54 4.3A1 1 0 0 0 8 5.14z"/>
+            </svg>
+            <span>PLAY NOW</span>
+          </button>
+
+          <div class="menu-actions__row">
+            <button type="button" class="btn btn--secondary" id="btn-modes" data-nav="modes">
+              <svg class="btn__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="3" y="3" width="7" height="7" rx="1.5"></rect>
+                <rect x="14" y="3" width="7" height="7" rx="1.5"></rect>
+                <rect x="3" y="14" width="7" height="7" rx="1.5"></rect>
+                <rect x="14" y="14" width="7" height="7" rx="1.5"></rect>
+              </svg>
+              <span>GAME MODES</span>
+            </button>
+
+            <button type="button" class="btn btn--secondary" id="btn-howto" data-open-modal="howto">
+              <svg class="btn__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="12" cy="12" r="10"></circle>
+                <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"></path>
+                <line x1="12" y1="17" x2="12.01" y2="17"></line>
+              </svg>
+              <span>HOW TO PLAY</span>
+            </button>
+
+            <button type="button" class="btn btn--secondary" id="btn-leaderboard" data-nav="leaderboard">
+              <svg class="btn__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M8 21h8"></path>
+                <path d="M12 17v4"></path>
+                <path d="M7 4h10v5a5 5 0 0 1-10 0V4z"></path>
+                <path d="M17 5h3v2a3 3 0 0 1-3 3"></path>
+                <path d="M7 5H4v2a3 3 0 0 0 3 3"></path>
+              </svg>
+              <span>LEADERBOARD</span>
+            </button>
+
+            <button type="button" class="btn btn--secondary" id="btn-settings" data-open-modal="settings">
+              <svg class="btn__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="12" cy="12" r="3"></circle>
+                <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h.01a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v.01a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+              </svg>
+              <span>SETTINGS</span>
+            </button>
+          </div>
+        </nav>
+
+        <!-- Minimal Status Ribbon -->
+        <footer class="menu-footer">
+          <span>Release Build &middot; v1.0</span>
+          <span class="dot-sep" aria-hidden="true">&bull;</span>
+          <span>Classic &middot; Survival &middot; Time Attack &middot; Challenges</span>
+          <span class="dot-sep" aria-hidden="true">&bull;</span>
+          <span>Pure HTML5 &middot; CSS3 &middot; Vanilla JS</span>
+        </footer>
+      </main>
+    </section>
+
+    <!-- =======================================================
+         SCREEN 2: CHARACTER SELECTION
+         ======================================================= -->
+    <section id="screen-characters" class="screen" aria-label="Character Selection" hidden>
+      <header class="topbar">
+        <div class="topbar__left">
+          <button type="button" class="btn btn--ghost" data-nav="menu">
+            <svg class="btn__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="15 18 9 12 15 6"></polyline>
+            </svg>
+            <span>MAIN MENU</span>
+          </button>
+        </div>
+        <div class="topbar__center">
+          <span class="topbar__crumb">OPPONENT ROSTER</span>
+        </div>
+        <div class="topbar__right">
+          <button type="button" class="icon-chip" data-open-modal="settings" aria-label="Settings">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="3"></circle>
+              <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h.01a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v.01a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+            </svg>
+          </button>
+        </div>
+      </header>
+
+      <main class="screen-body characters-layout">
+        <div class="section-heading">
+          <p class="section-heading__eyebrow">STEP 01 &middot; SELECT RIVAL</p>
+          <h2 class="section-heading__title">CHOOSE YOUR OPPONENT</h2>
+          <p class="section-heading__sub">Each rival brings a unique personality and difficulty level powered by adaptive AI.</p>
+        </div>
+
+        <div class="character-grid" role="radiogroup" aria-label="Select Opponent Character">
+          <!-- NOOB BOT -->
+          <button type="button" class="char-card char-card--noob is-selected" data-character="noob" role="radio" aria-checked="true">
+            <span class="char-card__badge">SELECTED</span>
+            <span class="char-card__tier">EASY &middot; ROOKIE</span>
+            <div class="char-card__avatar-wrap">
+              <div class="char-card__halo" aria-hidden="true"></div>
+              <img class="char-card__avatar bot-idle-noob" src="assets/images/characters/noob-bot.jpg" alt="NOOB BOT portrait">
+            </div>
+            <div class="char-card__info">
+              <h3 class="char-card__name">NOOB BOT</h3>
+              <p class="char-card__archetype">Funny &amp; Unpredictable</p>
+              <p class="char-card__desc">Trips over its own code and somehow throws Scissors twice in a row. Pure chaotic rookie energy.</p>
+            </div>
+            <div class="char-card__traits" aria-label="Personality profile">
+              <div class="trait-row">
+                <span class="trait-row__label">Chaos</span>
+                <div class="trait-row__bar"><span class="trait-row__fill" style="--fill: 92%;"></span></div>
+              </div>
+              <div class="trait-row">
+                <span class="trait-row__label">Focus</span>
+                <div class="trait-row__bar"><span class="trait-row__fill" style="--fill: 24%;"></span></div>
+              </div>
+            </div>
+          </button>
+
+          <!-- TOXIC BOT -->
+          <button type="button" class="char-card char-card--toxic" data-character="toxic" role="radio" aria-checked="false">
+            <span class="char-card__badge">SELECTED</span>
+            <span class="char-card__tier">MEDIUM &middot; PROVOCATEUR</span>
+            <div class="char-card__avatar-wrap">
+              <div class="char-card__halo" aria-hidden="true"></div>
+              <img class="char-card__avatar bot-idle-toxic" src="assets/images/characters/toxic-bot.jpg" alt="TOXIC BOT portrait">
+            </div>
+            <div class="char-card__info">
+              <h3 class="char-card__name">TOXIC BOT</h3>
+              <p class="char-card__archetype">Aggressive &amp; Sarcastic</p>
+              <p class="char-card__desc">Lives to trash-talk your opening move. Expect maximum sarcasm, smug LED eyes, and relentless attitude.</p>
+            </div>
+            <div class="char-card__traits" aria-label="Personality profile">
+              <div class="trait-row">
+                <span class="trait-row__label">Sarcasm</span>
+                <div class="trait-row__bar"><span class="trait-row__fill" style="--fill: 98%;"></span></div>
+              </div>
+              <div class="trait-row">
+                <span class="trait-row__label">Chill</span>
+                <div class="trait-row__bar"><span class="trait-row__fill" style="--fill: 12%;"></span></div>
+              </div>
+            </div>
+          </button>
+
+          <!-- SIGMA BOT -->
+          <button type="button" class="char-card char-card--sigma" data-character="sigma" role="radio" aria-checked="false">
+            <span class="char-card__badge">SELECTED</span>
+            <span class="char-card__tier">HARD &middot; GRANDMASTER</span>
+            <div class="char-card__avatar-wrap">
+              <div class="char-card__halo" aria-hidden="true"></div>
+              <img class="char-card__avatar bot-idle-sigma" src="assets/images/characters/sigma-bot.jpg" alt="SIGMA BOT portrait">
+            </div>
+            <div class="char-card__info">
+              <h3 class="char-card__name">SIGMA BOT</h3>
+              <p class="char-card__archetype">Serious &amp; Overconfident</p>
+              <p class="char-card__desc">Cold, stoic, and convinced it already won three moves ago. Unshakable focus backed by towering ego.</p>
+            </div>
+            <div class="char-card__traits" aria-label="Personality profile">
+              <div class="trait-row">
+                <span class="trait-row__label">Ego</span>
+                <div class="trait-row__bar"><span class="trait-row__fill" style="--fill: 100%;"></span></div>
+              </div>
+              <div class="trait-row">
+                <span class="trait-row__label">Composure</span>
+                <div class="trait-row__bar"><span class="trait-row__fill" style="--fill: 94%;"></span></div>
+              </div>
+            </div>
+          </button>
+        </div>
+
+        <!-- Bottom Action Bar -->
+        <div class="char-confirm-bar glass-panel">
+          <div class="char-confirm-bar__preview">
+            <img id="confirm-bot-img" class="char-confirm-bar__thumb" src="assets/images/characters/noob-bot.jpg" alt="Selected opponent">
+            <div>
+              <span class="char-confirm-bar__eyebrow">LOCKED RIVAL</span>
+              <strong id="confirm-bot-name" class="char-confirm-bar__name">NOOB BOT</strong>
+              <span id="confirm-bot-tag" class="char-confirm-bar__tag">Funny &amp; Unpredictable</span>
+            </div>
+          </div>
+          <button type="button" class="btn btn--primary" id="btn-enter-arena" data-nav="arena">
+            <span>ENTER ARENA</span>
+            <svg class="btn__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="5" y1="12" x2="19" y2="12"></line>
+              <polyline points="12 5 19 12 12 19"></polyline>
+            </svg>
+          </button>
+        </div>
+      </main>
+    </section>
+
+    <!-- =======================================================
+         SCREEN 2B: GAME MODE SELECTION (PHASE 5)
+         ======================================================= -->
+    <section id="screen-modes" class="screen" aria-label="Game Mode Selection" hidden>
+      <header class="topbar">
+        <div class="topbar__left">
+          <button type="button" class="btn btn--ghost" data-nav="menu">
+            <svg class="btn__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="15 18 9 12 15 6"></polyline>
+            </svg>
+            <span>MAIN MENU</span>
+          </button>
+        </div>
+        <div class="topbar__center">
+          <span class="topbar__crumb">GAME MODES</span>
+        </div>
+        <div class="topbar__right">
+          <button type="button" class="btn btn--ghost" data-nav="characters">RIVAL</button>
+        </div>
+      </header>
+
+      <main class="screen-body modes-layout">
+        <div class="section-heading">
+          <p class="section-heading__eyebrow">PHASE 5 &middot; CHOOSE RULESET</p>
+          <h2 class="section-heading__title">SELECT GAME MODE</h2>
+          <p class="section-heading__sub">Every mode supports NOOB BOT, TOXIC BOT, and SIGMA BOT with adaptive AI, meme reactions, and Web Audio SFX.</p>
+        </div>
+
+        <div class="modes-grid" role="list" aria-label="Selectable Game Modes">
+          <!-- Classic Battle -->
+          <article class="mode-card mode-card--classic glass-panel is-selected" data-mode="classic" role="group" tabindex="0" aria-pressed="true">
+            <span class="mode-card__badge">SELECTED</span>
+            <div class="mode-card__header">
+              <div class="mode-card__icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 3l7 4v5c0 5-3.5 8-7 9-3.5-1-7-4-7-9V7l7-4z"></path>
+                  <path d="M9 12l2 2 4-4"></path>
+                </svg>
+              </div>
+              <div>
+                <span class="mode-card__diff">ALL RIVALS</span>
+                <h3 class="mode-card__title">CLASSIC BATTLE</h3>
+              </div>
+            </div>
+            <p class="mode-card__desc">The signature Best-of-5 showdown against your chosen rival.</p>
+            <p class="mode-card__rules">First to 3 wins &middot; Max 5 rounds &middot; Draws count as rounds</p>
+            <div class="mode-card__footer">
+              <span class="mode-card__best">Standard BO5</span>
+              <button type="button" class="btn btn--primary mode-card__play" data-play-mode="classic">PLAY</button>
+            </div>
+          </article>
+
+          <!-- Endless Survival -->
+          <article class="mode-card mode-card--survival glass-panel" data-mode="survival" role="group" tabindex="0" aria-pressed="false">
+            <span class="mode-card__badge">SELECTED</span>
+            <div class="mode-card__header">
+              <div class="mode-card__icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 2c.5 4.2-2.2 6.5-4.5 9.2C5.2 13.8 5 17 7.5 19.5A6.4 6.4 0 0 0 16.5 19.5c2.5-2.5 2.3-5.7 0-8.3-.7-.8-1.4-1.6-1.8-2.6-.7 1.3-1.8 2-2.7 2.2.8-2.2.8-5.1 0-8.8z"></path>
+                </svg>
+              </div>
+              <div>
+                <span class="mode-card__diff">ESCALATING</span>
+                <h3 class="mode-card__title">ENDLESS SURVIVAL</h3>
+              </div>
+            </div>
+            <p class="mode-card__desc">Keep fighting round after round until your very first defeat.</p>
+            <p class="mode-card__rules">Win = +1 streak &middot; Draw continues &middot; First loss ends run</p>
+            <div class="mode-card__footer">
+              <span class="mode-card__best" id="mode-best-survival">Best Streak: 0</span>
+              <button type="button" class="btn btn--primary mode-card__play" data-play-mode="survival">PLAY</button>
+            </div>
+          </article>
+
+          <!-- Time Attack -->
+          <article class="mode-card mode-card--timeattack glass-panel" data-mode="timeAttack" role="group" tabindex="0" aria-pressed="false">
+            <span class="mode-card__badge">SELECTED</span>
+            <div class="mode-card__header">
+              <div class="mode-card__icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="12" cy="13" r="8"></circle>
+                  <polyline points="12 9 12 13 15 15"></polyline>
+                  <line x1="9" y1="2" x2="15" y2="2"></line>
+                  <line x1="12" y1="2" x2="12" y2="5"></line>
+                </svg>
+              </div>
+              <div>
+                <span class="mode-card__diff">FAST PACED</span>
+                <h3 class="mode-card__title">TIME ATTACK</h3>
+              </div>
+            </div>
+            <p class="mode-card__desc">Score as many points as possible before the 60-second clock hits zero.</p>
+            <p class="mode-card__rules">Win = +2 pts &middot; Draw = +1 pt &middot; Loss = 0 pts &middot; 60s limit</p>
+            <div class="mode-card__footer">
+              <span class="mode-card__best" id="mode-best-timeattack">Best Score: 0 pts</span>
+              <button type="button" class="btn btn--primary mode-card__play" data-play-mode="timeAttack">PLAY</button>
+            </div>
+          </article>
+
+          <!-- Challenge Mode -->
+          <article class="mode-card mode-card--challenge glass-panel" data-mode="challenge" role="group" tabindex="0" aria-pressed="false">
+            <span class="mode-card__badge">SELECTED</span>
+            <div class="mode-card__header">
+              <div class="mode-card__icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <polygon points="12 2 15.1 8.3 22 9.3 17 14.1 18.2 21 12 17.7 5.8 21 7 14.1 2 9.3 8.9 8.3 12 2"></polygon>
+                </svg>
+              </div>
+              <div>
+                <span class="mode-card__diff">PROGRESSIVE</span>
+                <h3 class="mode-card__title">CHALLENGE MODE</h3>
+              </div>
+            </div>
+            <p class="mode-card__desc">Complete skill-based objectives to unlock new trials and badges.</p>
+            <p class="mode-card__rules">5 unique trials &middot; Progressive unlocks &middot; Earned badges</p>
+            <div class="mode-card__footer">
+              <span class="mode-card__best" id="mode-best-challenge">0 / 5 Cleared</span>
+              <button type="button" class="btn btn--primary mode-card__play" data-play-mode="challenge">VIEW TRIALS</button>
+            </div>
+          </article>
+        </div>
+      </main>
+    </section>
+
+    <!-- =======================================================
+         SCREEN 2C: CHALLENGE MODE BOARD (PHASE 5)
+         ======================================================= -->
+    <section id="screen-challenges" class="screen" aria-label="Challenge Mode" hidden>
+      <header class="topbar">
+        <div class="topbar__left">
+          <button type="button" class="btn btn--ghost" data-nav="modes">
+            <svg class="btn__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="15 18 9 12 15 6"></polyline>
+            </svg>
+            <span>MODES</span>
+          </button>
+        </div>
+        <div class="topbar__center">
+          <span class="topbar__crumb">CHALLENGE BOARD</span>
+        </div>
+        <div class="topbar__right">
+          <span class="phase-pill" id="challenges-summary">0 / 5 Cleared</span>
+        </div>
+      </header>
+
+      <main class="screen-body challenges-layout">
+        <div class="section-heading">
+          <p class="section-heading__eyebrow">PROGRESSIVE TRIALS</p>
+          <h2 class="section-heading__title">CHALLENGE MODE</h2>
+          <p class="section-heading__sub">Clear trials to earn achievement badges and unlock harder challenges. Progress saves locally.</p>
+        </div>
+
+        <div class="challenges-grid" id="challenges-list" aria-label="Challenge List"></div>
+      </main>
+    </section>
+
+    <!-- =======================================================
+         SCREEN 3: GAME ARENA (PHASE 2 — LIVE BEST OF 5 GAMEPLAY)
+         ======================================================= -->
+    <section id="screen-arena" class="screen" aria-label="Game Arena" hidden>
+      <header class="topbar arena-topbar">
+        <div class="topbar__left">
+          <button type="button" class="btn btn--ghost" id="btn-arena-roster" data-nav="characters">
+            <svg class="btn__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="15 18 9 12 15 6"></polyline>
+            </svg>
+            <span class="hide-xs">ROSTER</span>
+          </button>
+        </div>
+
+        <div class="topbar__center arena-hud-center">
+          <div class="round-pill" aria-label="Round Indicator">
+            <span class="round-pill__label" id="arena-round-label">ROUND</span>
+            <span class="round-pill__value" id="arena-round-value">0 / 5</span>
+            <span class="round-pill__meta" id="arena-match-badge">BO5</span>
+          </div>
+          <div class="arena-mode-meta">
+            <span class="mode-mini-chip" id="arena-mode-chip">CLASSIC BATTLE</span>
+            <span class="mode-mini-chip mode-mini-chip--timer" id="arena-timer-chip" hidden>
+              <span>TIME</span>
+              <strong id="arena-timer-value">60s</strong>
+            </span>
+            <span class="mode-mini-chip mode-mini-chip--best" id="arena-best-chip" hidden>
+              <strong id="arena-best-value">BEST 0</strong>
+            </span>
+          </div>
+        </div>
+
+        <div class="topbar__right">
+          <button type="button" class="icon-chip" data-open-modal="settings" aria-label="Settings">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="3"></circle>
+              <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h.01a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v.01a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+            </svg>
+          </button>
+          <button type="button" class="icon-chip icon-chip--accent" id="btn-pause" data-open-modal="pause" aria-label="Pause Game">
+            <svg class="icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <rect x="6" y="5" width="4" height="14" rx="1"></rect>
+              <rect x="14" y="5" width="4" height="14" rx="1"></rect>
+            </svg>
+            <span class="icon-chip__label hide-xs">PAUSE</span>
+          </button>
+        </div>
+      </header>
+
+      <main class="screen-body arena-layout">
+        <!-- Main Face-Off Stage -->
+        <div class="arena-stage">
+          <!-- Player Side -->
+          <article class="fighter-card fighter-card--player glass-panel">
+            <div class="fighter-card__header">
+              <div class="fighter-card__identity">
+                <span class="fighter-card__role">CHALLENGER</span>
+                <h2 class="fighter-card__name">PLAYER 01</h2>
+              </div>
+              <div class="score-box" aria-label="Player Score">
+                <span class="score-box__label">SCORE</span>
+                <span class="score-box__value" id="player-score">0</span>
+              </div>
+            </div>
+
+            <div class="fighter-card__portrait-area">
+              <div class="portrait-ring portrait-ring--player">
+                <img src="assets/images/characters/player-avatar.jpg" alt="Player 01 Avatar" class="fighter-card__avatar bot-idle-player">
+              </div>
+              <span class="fighter-status" id="player-status">STANDBY</span>
+            </div>
+
+            <div class="hand-slot" id="player-hand-slot">
+              <span class="hand-slot__label">PLAYER MOVE</span>
+              <span class="hand-slot__state" id="player-hand-state">WAITING</span>
+            </div>
+          </article>
+
+          <!-- Center Clash Hub -->
+          <div class="arena-center">
+            <!-- Countdown Display -->
+            <div class="countdown-card glass-panel" aria-label="Countdown Display">
+              <span class="countdown-card__label">COUNTDOWN</span>
+              <div class="countdown-card__display" id="countdown-display">--</div>
+              <span class="countdown-card__hint" id="countdown-hint">Press Start Match to begin</span>
+            </div>
+
+            <!-- VS Emblem -->
+            <div class="vs-badge" aria-hidden="true">
+              <span class="vs-badge__glow"></span>
+              <span class="vs-badge__text">VS</span>
+            </div>
+
+            <!-- Result Announcement Area -->
+            <div class="result-banner glass-panel" id="result-banner" aria-label="Result Announcement">
+              <span class="result-banner__eyebrow">MATCH STATUS</span>
+              <p class="result-banner__headline" id="arena-result-headline">READY TO CLASH</p>
+              <p class="result-banner__sub" id="arena-result-sub">Best of 5 &middot; First to 3 wins</p>
+            </div>
+
+            <!-- Meme Reaction Card (Phase 3 Live Engine) -->
+            <div class="meme-slot glass-panel" id="arena-meme-slot" aria-label="Meme Reaction" aria-live="polite">
+              <div class="meme-slot__icon meme-slot__emoji" id="arena-meme-emoji" aria-hidden="true">🤖</div>
+              <div class="meme-slot__text">
+                <span class="meme-slot__label" id="arena-meme-title">MEME REACTION ENGINE</span>
+                <p class="meme-slot__caption" id="arena-meme-caption">Lock in your hand to trigger rival reactions &amp; sound effects.</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Computer Opponent Side -->
+          <article class="fighter-card fighter-card--bot glass-panel" id="arena-bot-card" data-bot="noob">
+            <div class="fighter-card__header">
+              <div class="score-box score-box--bot" aria-label="Computer Score">
+                <span class="score-box__label">SCORE</span>
+                <span class="score-box__value" id="computer-score">0</span>
+              </div>
+              <div class="fighter-card__identity fighter-card__identity--right">
+                <span class="fighter-card__role" id="arena-bot-tier">OPPONENT &middot; TIER I</span>
+                <h2 class="fighter-card__name" id="arena-bot-name">NOOB BOT</h2>
+              </div>
+            </div>
+
+            <div class="fighter-card__portrait-area">
+              <div class="portrait-ring portrait-ring--bot">
+                <img id="arena-bot-img" src="assets/images/characters/noob-bot.jpg" alt="NOOB BOT Avatar" class="fighter-card__avatar bot-idle-noob">
+              </div>
+              <span class="fighter-status fighter-status--bot" id="arena-bot-tag">Funny &amp; Unpredictable</span>
+            </div>
+
+            <div class="hand-slot hand-slot--bot" id="bot-hand-slot">
+              <span class="hand-slot__label">BOT MOVE</span>
+              <span class="hand-slot__state" id="bot-hand-state">WAITING</span>
+            </div>
+          </article>
+        </div>
+
+        <!-- Bottom Hand Selection Controls -->
+        <div class="move-dock glass-panel">
+          <div class="move-dock__meta">
+            <span class="move-dock__title">SELECT YOUR HAND</span>
+            <span class="move-dock__note" id="move-preview-note">Press Start Match to unlock move selection</span>
+          </div>
+
+          <div class="move-buttons" role="group" aria-label="Rock Paper Scissors Selection Buttons">
+            <button type="button" class="move-btn move-btn--rock" data-move="rock" aria-pressed="false" disabled>
+              <span class="move-btn__icon-wrap">
+                <svg class="move-btn__icon" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M18 32v-9a4 4 0 0 1 8 0v5m0-6v-3a4 4 0 0 1 8 0v7m0-5a4 4 0 0 1 8 0v7m0-4a4 4 0 0 1 7 2.5V37c0 9-7 16-16 16h-3c-8 0-14.5-5.5-15.6-13L13 33a4 4 0 0 1 7.4-2"/>
+                </svg>
+              </span>
+              <span class="move-btn__name">ROCK</span>
+              <span class="move-btn__sub">CRUSH</span>
+            </button>
+
+            <button type="button" class="move-btn move-btn--paper" data-move="paper" aria-pressed="false" disabled>
+              <span class="move-btn__icon-wrap">
+                <svg class="move-btn__icon" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M21 34V17a3.5 3.5 0 0 1 7 0v12m0-15a3.5 3.5 0 0 1 7 0v15m0-12a3.5 3.5 0 0 1 7 0v14m0-8a3.5 3.5 0 0 1 7 0v14c0 9.4-6.4 17-15.5 17-7.4 0-13.7-4.8-15.7-11.8L13 35.5a3.5 3.5 0 0 1 6.5-2.3L21 36"/>
+                </svg>
+              </span>
+              <span class="move-btn__name">PAPER</span>
+              <span class="move-btn__sub">COVER</span>
+            </button>
+
+            <button type="button" class="move-btn move-btn--scissors" data-move="scissors" aria-pressed="false" disabled>
+              <span class="move-btn__icon-wrap">
+                <svg class="move-btn__icon" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M25 33L17 13.5a3.7 3.7 0 0 1 6.9-2.6L32 30m0 0l7.5-19.1a3.7 3.7 0 0 1 6.9 2.6L38.5 33m0-2a4 4 0 0 1 8 2v9c0 8.8-6.6 15-15.3 15S17 50.8 17 42v-4.5a4 4 0 0 1 8-1.4"/>
+                </svg>
+              </span>
+              <span class="move-btn__name">SCISSORS</span>
+              <span class="move-btn__sub">SLICE</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Arena Match Controls -->
+        <div class="preview-strip arena-controls" aria-label="Match Controls">
+          <button type="button" class="btn btn--primary arena-controls__btn" id="btn-start-match">START MATCH</button>
+          <button type="button" class="btn btn--secondary arena-controls__btn" id="btn-restart-match" disabled>RESTART MATCH</button>
+          <button type="button" class="btn btn--ghost arena-controls__btn" id="btn-arena-menu" data-nav="menu">MAIN MENU</button>
+        </div>
+      </main>
+    </section>
+
+    <!-- =======================================================
+         SCREEN 6: VICTORY SCREEN
+         ======================================================= -->
+    <section id="screen-victory" class="screen screen--outcome screen--victory" aria-label="Victory Screen" hidden>
+      <main class="outcome-card glass-panel">
+        <span class="outcome-preview-tag" id="victory-tag">MATCH COMPLETE &middot; PLAYER VICTORY</span>
+        <div class="outcome-emblem outcome-emblem--victory" id="victory-emblem" aria-hidden="true">
+          <div class="outcome-emblem__ring"></div>
+          <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M18 14h28v13a14 14 0 0 1-28 0V14z"></path>
+            <path d="M18 18h-7v5a8 8 0 0 0 7.5 8"></path>
+            <path d="M46 18h7v5a8 8 0 0 1-7.5 8"></path>
+            <path d="M32 41v10"></path>
+            <path d="M21 51h22"></path>
+            <polygon points="32,20 34.4,25 40,25.7 36,29.5 37,35 32,32.2 27,35 28,29.5 24,25.7 29.6,25" fill="currentColor" opacity="0.35"></polygon>
+          </svg>
+        </div>
+
+        <h1 class="outcome-title outcome-title--victory" id="victory-title">VICTORY</h1>
+        <p class="outcome-subtitle" id="victory-subtitle">You outsmarted the machine and claimed the Best of 5 crown.</p>
+
+        <div class="outcome-stats">
+          <div class="outcome-stat">
+            <span class="outcome-stat__label" id="victory-score-label">FINAL SCORE</span>
+            <span class="outcome-stat__value" id="victory-score">0 : 0</span>
+          </div>
+          <div class="outcome-stat">
+            <span class="outcome-stat__label">RIVAL FACED</span>
+            <span class="outcome-stat__value" data-sync-bot-name>NOOB BOT</span>
+          </div>
+          <div class="outcome-stat">
+            <span class="outcome-stat__label" id="victory-rounds-label">ROUNDS PLAYED</span>
+            <span class="outcome-stat__value" id="victory-rounds">0 / 5</span>
+          </div>
+          <div class="outcome-stat">
+            <span class="outcome-stat__label" id="victory-extra-label">RESULT</span>
+            <span class="outcome-stat__value" id="victory-result-label">CHAMPION</span>
+          </div>
+        </div>
+
+        <div class="outcome-meme-placeholder" id="victory-meme-slot">
+          <span class="meme-slot__label">VICTORY REACTION PLACEHOLDER</span>
+          <p class="meme-slot__caption">Custom celebration meme &amp; rival defeat quote unlock in a later phase.</p>
+        </div>
+
+        <div class="outcome-actions">
+          <button type="button" class="btn btn--primary btn--victory" id="btn-victory-replay" data-restart-match>PLAY AGAIN</button>
+          <button type="button" class="btn btn--secondary" data-nav="characters">CHANGE OPPONENT</button>
+          <button type="button" class="btn btn--secondary" data-nav="leaderboard">LEADERBOARD</button>
+          <button type="button" class="btn btn--ghost" data-nav="menu">MAIN MENU</button>
+        </div>
+      </main>
+    </section>
+
+    <!-- =======================================================
+         SCREEN 7: DEFEAT SCREEN
+         ======================================================= -->
+    <section id="screen-defeat" class="screen screen--outcome screen--defeat" aria-label="Defeat Screen" hidden>
+      <main class="outcome-card glass-panel">
+        <span class="outcome-preview-tag outcome-preview-tag--defeat" id="defeat-tag">MATCH COMPLETE &middot; COMPUTER VICTORY</span>
+        <div class="outcome-emblem outcome-emblem--defeat" aria-hidden="true">
+          <div class="outcome-emblem__ring"></div>
+          <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M32 8L12 16v16c0 12.6 8.4 22.8 20 26 11.6-3.2 20-13.4 20-26V16L32 8z"></path>
+            <path d="M34 18l-7 13h9l-6 15"></path>
+          </svg>
+        </div>
+
+        <h1 class="outcome-title outcome-title--defeat" id="defeat-title">DEFEAT</h1>
+        <p class="outcome-subtitle" id="defeat-subtitle">Your rival claimed this Best of 5 match. Regroup and rematch.</p>
+
+        <div class="outcome-stats">
+          <div class="outcome-stat">
+            <span class="outcome-stat__label" id="defeat-score-label">FINAL SCORE</span>
+            <span class="outcome-stat__value" id="defeat-score">0 : 0</span>
+          </div>
+          <div class="outcome-stat">
+            <span class="outcome-stat__label">RIVAL FACED</span>
+            <span class="outcome-stat__value" data-sync-bot-name>NOOB BOT</span>
+          </div>
+          <div class="outcome-stat">
+            <span class="outcome-stat__label" id="defeat-rounds-label">ROUNDS PLAYED</span>
+            <span class="outcome-stat__value" id="defeat-rounds">0 / 5</span>
+          </div>
+          <div class="outcome-stat">
+            <span class="outcome-stat__label" id="defeat-extra-label">WINNER</span>
+            <span class="outcome-stat__value" id="defeat-winner-label" data-sync-bot-name>NOOB BOT</span>
+          </div>
+        </div>
+
+        <div class="outcome-meme-placeholder outcome-meme-placeholder--defeat" id="defeat-meme-slot">
+          <span class="meme-slot__label">OPPONENT TAUNT</span>
+          <p class="meme-slot__caption">Bot reaction loads dynamically on match finish.</p>
+        </div>
+
+        <div class="outcome-actions">
+          <button type="button" class="btn btn--primary btn--defeat" id="btn-defeat-rematch" data-restart-match>REMATCH</button>
+          <button type="button" class="btn btn--secondary" data-nav="characters">CHANGE OPPONENT</button>
+          <button type="button" class="btn btn--secondary" data-nav="leaderboard">LEADERBOARD</button>
+          <button type="button" class="btn btn--ghost" data-nav="menu">MAIN MENU</button>
+        </div>
+      </main>
+    </section>
+
+    <!-- =======================================================
+         SCREEN 8: LEADERBOARD & STATS DASHBOARD
+         ======================================================= -->
+    <section id="screen-leaderboard" class="screen" aria-label="Leaderboard Statistics Dashboard" hidden>
+      <header class="topbar">
+        <div class="topbar__left">
+          <button type="button" class="btn btn--ghost" data-nav="menu">
+            <svg class="btn__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="15 18 9 12 15 6"></polyline>
+            </svg>
+            <span>MAIN MENU</span>
+          </button>
+        </div>
+        <div class="topbar__center">
+          <span class="topbar__crumb">CAREER ANALYTICS</span>
+        </div>
+        <div class="topbar__right">
+          <button type="button" class="btn btn--ghost" data-nav="characters">PLAY</button>
+        </div>
+      </header>
+
+      <main class="screen-body leaderboard-layout">
+        <div class="section-heading">
+          <p class="section-heading__eyebrow">PERSISTENT CAREER ANALYTICS</p>
+          <h2 class="section-heading__title">LEADERBOARD &amp; STATS</h2>
+          <p class="section-heading__sub">Every completed match updates your local career record, rival head-to-head, history, and achievements.</p>
+        </div>
+
+        <!-- 6 Primary KPI Cards -->
+        <div class="stats-grid">
+          <article class="stat-card glass-panel stat-card--blue">
+            <div class="stat-card__top">
+              <span class="stat-card__label">Total Matches</span>
+              <span class="stat-card__icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><line x1="7" y1="9" x2="17" y2="9"/><line x1="7" y1="14" x2="13" y2="14"/></svg>
+              </span>
+            </div>
+            <div class="stat-card__value" id="stat-total-matches">0</div>
+            <span class="stat-card__note">Completed matches</span>
+          </article>
+
+          <article class="stat-card glass-panel stat-card--cyan">
+            <div class="stat-card__top">
+              <span class="stat-card__label">Total Wins</span>
+              <span class="stat-card__icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0V4z"/></svg>
+              </span>
+            </div>
+            <div class="stat-card__value" id="stat-total-wins">0</div>
+            <span class="stat-card__note">Match victories</span>
+          </article>
+
+          <article class="stat-card glass-panel stat-card--magenta">
+            <div class="stat-card__top">
+              <span class="stat-card__label">Total Losses</span>
+              <span class="stat-card__icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg>
+              </span>
+            </div>
+            <div class="stat-card__value" id="stat-total-losses">0</div>
+            <span class="stat-card__note">Match defeats</span>
+          </article>
+
+          <article class="stat-card glass-panel stat-card--purple">
+            <div class="stat-card__top">
+              <span class="stat-card__label">Draws</span>
+              <span class="stat-card__icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="9" x2="19" y2="9"/><line x1="5" y1="15" x2="19" y2="15"/></svg>
+              </span>
+            </div>
+            <div class="stat-card__value" id="stat-total-draws">0</div>
+            <span class="stat-card__note">Tied matches</span>
+          </article>
+
+          <article class="stat-card glass-panel stat-card--amber">
+            <div class="stat-card__top">
+              <span class="stat-card__label">Best Winning Streak</span>
+              <span class="stat-card__icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+              </span>
+            </div>
+            <div class="stat-card__value" id="stat-best-streak">0</div>
+            <span class="stat-card__note">Consecutive wins</span>
+          </article>
+
+          <article class="stat-card glass-panel stat-card--rate">
+            <div class="stat-card__top">
+              <span class="stat-card__label">Win Rate</span>
+              <span class="stat-card__icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l6-6 4 4 8-8"/><path d="M14 7h7v7"/></svg>
+              </span>
+            </div>
+            <div class="stat-card__value" id="stat-win-rate">0%</div>
+            <div class="rate-bar" aria-hidden="true"><span class="rate-bar__fill" id="stat-win-rate-bar"></span></div>
+          </article>
+        </div>
+
+        <!-- Secondary Career Metrics Strip -->
+        <div class="career-strip glass-panel" aria-label="Additional Career Metrics">
+          <div class="career-metric">
+            <span class="career-metric__label">Total Rounds</span>
+            <strong class="career-metric__value" id="stat-total-rounds">0</strong>
+          </div>
+          <div class="career-metric">
+            <span class="career-metric__label">Current Streak</span>
+            <strong class="career-metric__value" id="stat-current-streak">0</strong>
+          </div>
+          <div class="career-metric">
+            <span class="career-metric__label">Survival Wins</span>
+            <strong class="career-metric__value" id="stat-survival-wins">0</strong>
+          </div>
+          <div class="career-metric">
+            <span class="career-metric__label">Best Survival</span>
+            <strong class="career-metric__value" id="stat-best-survival">0</strong>
+          </div>
+          <div class="career-metric">
+            <span class="career-metric__label">Best Time Attack</span>
+            <strong class="career-metric__value" id="stat-best-timeattack">0 pts</strong>
+          </div>
+        </div>
+
+        <!-- Opponent Breakdown & Recent History -->
+        <div class="lb-lower-grid">
+          <div class="lb-panel glass-panel">
+            <h3 class="lb-panel__title">RIVAL HEAD-TO-HEAD</h3>
+            <div class="rival-rows">
+              <div class="rival-row">
+                <img src="assets/images/characters/noob-bot.jpg" alt="NOOB BOT" class="rival-row__avatar">
+                <div class="rival-row__info">
+                  <strong>NOOB BOT</strong>
+                  <span>Easy &middot; Unpredictable</span>
+                </div>
+                <span class="rival-row__record" id="rival-record-noob">0 W &middot; 0 L &middot; 0 D</span>
+              </div>
+              <div class="rival-row">
+                <img src="assets/images/characters/toxic-bot.jpg" alt="TOXIC BOT" class="rival-row__avatar">
+                <div class="rival-row__info">
+                  <strong>TOXIC BOT</strong>
+                  <span>Medium &middot; Sarcastic</span>
+                </div>
+                <span class="rival-row__record" id="rival-record-toxic">0 W &middot; 0 L &middot; 0 D</span>
+              </div>
+              <div class="rival-row">
+                <img src="assets/images/characters/sigma-bot.jpg" alt="SIGMA BOT" class="rival-row__avatar">
+                <div class="rival-row__info">
+                  <strong>SIGMA BOT</strong>
+                  <span>Hard &middot; Analytical</span>
+                </div>
+                <span class="rival-row__record" id="rival-record-sigma">0 W &middot; 0 L &middot; 0 D</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="lb-panel glass-panel">
+            <h3 class="lb-panel__title">RECENT MATCH HISTORY</h3>
+            <div id="lb-history-list" class="history-list">
+              <div class="empty-state">
+                <p class="empty-state__title">No matches recorded yet</p>
+                <p class="empty-state__sub">Finish any match to populate your career stats and match history.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Achievements Showcase -->
+        <div class="lb-panel glass-panel">
+          <div class="lb-panel__head">
+            <h3 class="lb-panel__title">ACHIEVEMENTS</h3>
+            <span class="phase-pill" id="achievements-summary">0 / 8 Unlocked</span>
+          </div>
+          <div id="achievements-grid" class="achievements-grid" aria-label="Achievements List"></div>
+        </div>
+
+        <!-- Safe Reset Stats Action -->
+        <div class="lb-actions">
+          <button type="button" class="btn btn--ghost" id="btn-reset-stats">RESET CAREER STATS</button>
+        </div>
+      </main>
+    </section>
+
+    <!-- =======================================================
+         MODAL 4: SETTINGS
+         ======================================================= -->
+    <div id="modal-settings" class="modal" role="dialog" aria-modal="true" aria-labelledby="settings-title" hidden>
+      <div class="modal__backdrop" data-close-modal></div>
+      <div class="modal__panel glass-panel">
+        <div class="modal__header">
+          <div>
+            <span class="modal__eyebrow">AUDIO &amp; PREFERENCES</span>
+            <h2 id="settings-title" class="modal__title">SETTINGS</h2>
+          </div>
+          <button type="button" class="modal__close" data-close-modal aria-label="Close Settings">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+          </button>
+        </div>
+
+        <p class="modal__notice">Live Web Audio SFX &amp; futuristic synthwave BGM controls &mdash; adjusts playback in real time.</p>
+
+        <div class="settings-list">
+          <!-- Sound Effects Toggle -->
+          <div class="setting-row">
+            <div class="setting-row__info">
+              <label for="toggle-sfx" class="setting-row__label">Sound Effects</label>
+              <span class="setting-row__desc">Button clicks, hover ticks, and clash audio</span>
+            </div>
+            <label class="switch">
+              <input type="checkbox" id="toggle-sfx" checked>
+              <span class="switch__track">
+                <span class="switch__thumb"></span>
+              </span>
+              <span class="switch__state" id="state-sfx">ON</span>
+            </label>
+          </div>
+
+          <!-- Background Music Toggle -->
+          <div class="setting-row">
+            <div class="setting-row__info">
+              <label for="toggle-music" class="setting-row__label">Background Music</label>
+              <span class="setting-row__desc">Ambient futuristic synthwave arcade loop</span>
+            </div>
+            <label class="switch">
+              <input type="checkbox" id="toggle-music" checked>
+              <span class="switch__track">
+                <span class="switch__thumb"></span>
+              </span>
+              <span class="switch__state" id="state-music">ON</span>
+            </label>
+          </div>
+
+          <div class="settings-divider"></div>
+
+          <!-- Master Volume -->
+          <div class="slider-row">
+            <div class="slider-row__header">
+              <label for="slider-master" class="setting-row__label">Master Volume</label>
+              <output id="val-master" for="slider-master" class="slider-row__value">80%</output>
+            </div>
+            <input type="range" id="slider-master" class="neon-slider" min="0" max="100" value="80" style="--progress: 80%;">
+          </div>
+
+          <!-- Music Volume -->
+          <div class="slider-row">
+            <div class="slider-row__header">
+              <label for="slider-music" class="setting-row__label">Music Volume</label>
+              <output id="val-music" for="slider-music" class="slider-row__value">65%</output>
+            </div>
+            <input type="range" id="slider-music" class="neon-slider" min="0" max="100" value="65" style="--progress: 65%;">
+          </div>
+
+          <!-- SFX Volume -->
+          <div class="slider-row">
+            <div class="slider-row__header">
+              <label for="slider-sfx" class="setting-row__label">SFX Volume</label>
+              <output id="val-sfx" for="slider-sfx" class="slider-row__value">90%</output>
+            </div>
+            <input type="range" id="slider-sfx" class="neon-slider" min="0" max="100" value="90" style="--progress: 90%;">
+          </div>
+        </div>
+
+        <div class="modal__footer">
+          <button type="button" class="btn btn--ghost" id="btn-reset-settings">RESET DEFAULTS</button>
+          <button type="button" class="btn btn--primary" data-close-modal>DONE</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- =======================================================
+         MODAL 5: HOW TO PLAY
+         ======================================================= -->
+    <div id="modal-howto" class="modal" role="dialog" aria-modal="true" aria-labelledby="howto-title" hidden>
+      <div class="modal__backdrop" data-close-modal></div>
+      <div class="modal__panel modal__panel--wide glass-panel">
+        <div class="modal__header">
+          <div>
+            <span class="modal__eyebrow">ARCADE RULEBOOK</span>
+            <h2 id="howto-title" class="modal__title">HOW TO PLAY</h2>
+          </div>
+          <button type="button" class="modal__close" data-close-modal aria-label="Close How to Play">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+          </button>
+        </div>
+
+        <div class="howto-rules">
+          <div class="rule-card rule-card--rock">
+            <span class="rule-card__move">ROCK</span>
+            <span class="rule-card__verb">CRUSHES</span>
+            <span class="rule-card__target">SCISSORS</span>
+          </div>
+          <div class="rule-card rule-card--paper">
+            <span class="rule-card__move">PAPER</span>
+            <span class="rule-card__verb">COVERS</span>
+            <span class="rule-card__target">ROCK</span>
+          </div>
+          <div class="rule-card rule-card--scissors">
+            <span class="rule-card__move">SCISSORS</span>
+            <span class="rule-card__verb">SLICES</span>
+            <span class="rule-card__target">PAPER</span>
+          </div>
+        </div>
+
+        <div class="howto-steps">
+          <div class="step-item">
+            <span class="step-item__num">01</span>
+            <div>
+              <strong>Choose Your Opponent</strong>
+              <p>Pick between Noob Bot, Toxic Bot, or Sigma Bot &mdash; each with a distinct personality and style.</p>
+            </div>
+          </div>
+          <div class="step-item">
+            <span class="step-item__num">02</span>
+            <div>
+              <strong>Lock Your Hand</strong>
+              <p>Select Rock, Paper, or Scissors inside the arena before the countdown timer hits zero.</p>
+            </div>
+          </div>
+          <div class="step-item">
+            <span class="step-item__num">03</span>
+            <div>
+              <strong>Outsmart &amp; Dominate</strong>
+              <p>Matching moves result in a draw. Claim rounds, trigger reactions, and climb your stats board.</p>
+            </div>
+          </div>
+        </div>
+
+        <p class="modal__notice modal__notice--subtle">Tip: Press <kbd>ESC</kbd> anytime to close a modal or pause inside the arena. Matches are Best of 5 (first to 3 wins).</p>
+
+        <div class="modal__footer">
+          <button type="button" class="btn btn--primary" data-close-modal>GOT IT</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- =======================================================
+         MODAL 9: PAUSE SCREEN
+         ======================================================= -->
+    <div id="modal-pause" class="modal" role="dialog" aria-modal="true" aria-labelledby="pause-title" hidden>
+      <div class="modal__backdrop" data-close-modal></div>
+      <div class="modal__panel modal__panel--compact glass-panel">
+        <div class="pause-header">
+          <div class="pause-pulse" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="currentColor">
+              <rect x="6" y="4" width="4.5" height="16" rx="1.2"></rect>
+              <rect x="13.5" y="4" width="4.5" height="16" rx="1.2"></rect>
+            </svg>
+          </div>
+          <h2 id="pause-title" class="modal__title">PAUSED</h2>
+          <p class="pause-sub">Current Rival: <strong data-sync-bot-name>NOOB BOT</strong></p>
+        </div>
+
+        <div class="pause-actions">
+          <button type="button" class="btn btn--primary btn--block" id="btn-pause-resume" data-close-modal>RESUME</button>
+          <button type="button" class="btn btn--secondary btn--block" id="btn-pause-restart" data-restart-match>RESTART MATCH</button>
+          <button type="button" class="btn btn--secondary btn--block" data-open-modal="howto">HOW TO PLAY</button>
+          <button type="button" class="btn btn--secondary btn--block" data-open-modal="settings">SETTINGS</button>
+          <button type="button" class="btn btn--ghost btn--block" data-nav="characters">CHANGE OPPONENT</button>
+          <button type="button" class="btn btn--ghost btn--block" data-nav="menu">MAIN MENU</button>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Achievement Unlock Toast (Phase 6) -->
+  <div id="achievement-toast" class="achievement-toast glass-panel" role="status" aria-live="polite" hidden>
+    <span class="achievement-toast__icon" id="achievement-toast-icon" aria-hidden="true">🏆</span>
+    <div>
+      <span class="achievement-toast__eyebrow">ACHIEVEMENT UNLOCKED</span>
+      <strong class="achievement-toast__title" id="achievement-toast-title">First Victory</strong>
+    </div>
+  </div>
+
+  <!-- Modular Vanilla JS (Classic scripts for zero-CORS file:// local execution) -->
+  <script src="js/ui.js"></script>
+  <script src="js/sound.js"></script>
+  <script src="js/memes.js"></script>
+  <script src="js/bot-ai.js"></script>
+  <script src="js/game-modes.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/game.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
